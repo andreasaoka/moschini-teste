@@ -156,36 +156,36 @@
         }
     });
 
-    gsap.set('.hero__foto', { scale: 1.35 });
+    gsap.set('.hero__foto', { scale: 1.2 });
     gsap.set('.hero__frase', { opacity: 0 });
     gsap.set('.hero__canto', { opacity: 0, scale: 0.4 });
     gsap.set('.hero__grade', { opacity: 0 });
 
     intro
-        .fromTo('.abertura__logo', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, 0.05)
-        .fromTo('.abertura__info', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.15)
-        .to('.abertura__barra i', { scaleX: 1, duration: 1.05, ease: 'power2.inOut' }, 0.1)
+        .fromTo('.abertura__logo', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4 }, 0)
+        .fromTo('.abertura__info', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05)
+        .to('.abertura__barra i', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 0.05)
         .to(contador, {
-            v: 100, duration: 1.05, ease: 'power2.inOut',
+            v: 100, duration: 0.7, ease: 'power2.inOut',
             onUpdate: function () { if (numEl) numEl.textContent = ('00' + Math.round(contador.v)).slice(-3); }
-        }, 0.1)
-        .to('.abertura__centro', { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in' }, 1.2)
-        .addLabel('cortina', 1.25)
-        .to('.abertura__metade--cima', { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, 'cortina')
-        .to('.abertura__metade--baixo', { yPercent: 100, duration: 0.85, ease: 'power4.inOut' }, 'cortina')
-        .to('.hero__foto', { scale: 1.05, duration: 2.0, ease: 'power3.out' }, 'cortina-=0.1')
-        .to('.hero__grade', { opacity: 0.7, duration: 1.1, ease: 'power2.out' }, 'cortina+0.1')
-        .to('.hero__canto', { opacity: 0.8, scale: 1, duration: 0.7, stagger: 0.1, ease: 'back.out(2)' }, 'cortina+0.3');
+        }, 0.05)
+        .to('.abertura__centro', { opacity: 0, y: -12, duration: 0.2, ease: 'power2.in' }, 0.72)
+        .addLabel('cortina', 0.8)
+        .to('.abertura__metade--cima', { yPercent: -100, duration: 0.65, ease: 'power4.inOut' }, 'cortina')
+        .to('.abertura__metade--baixo', { yPercent: 100, duration: 0.65, ease: 'power4.inOut' }, 'cortina')
+        .to('.hero__foto', { scale: 1.05, duration: 1.4, ease: 'power3.out' }, 'cortina-=0.1')
+        .to('.hero__grade', { opacity: 0.7, duration: 0.8, ease: 'power2.out' }, 'cortina')
+        .to('.hero__canto', { opacity: 0.8, scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(2)' }, 'cortina+0.1');
 
     document.querySelectorAll('.hero [data-split]').forEach(function (el, i) {
-        intro.to(el._partes, { yPercent: 0, duration: 0.95, ease: 'power4.out', stagger: 0.025 }, 'cortina-0.3+' + (i * 0.05));
+        intro.to(el._partes, { yPercent: 0, duration: 0.75, ease: 'power4.out', stagger: 0.02 }, 'cortina-0.45+' + (i * 0.04));
     });
 
     intro
-        .fromTo('.hero__selo', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7 }, 'cortina-0.3')
-        .fromTo('.hero__frase', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, 'cortina+0.1')
-        .fromTo('.hero__botoes', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, 'cortina+0.2')
-        .add(function () { clearTimeout(seguranca); fimAbertura(); }, 'cortina+0.5');
+        .fromTo('.hero__selo', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5 }, 'cortina-0.45')
+        .fromTo('.hero__frase', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55 }, 'cortina-0.1')
+        .fromTo('.hero__botoes', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55 }, 'cortina')
+        .add(function () { clearTimeout(seguranca); fimAbertura(); }, 'cortina+0.3');
 
     // sai do hero: texto sobe e some, foto desce (parallax)
     gsap.to('.hero__conteudo', {

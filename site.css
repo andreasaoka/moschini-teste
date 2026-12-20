@@ -356,7 +356,8 @@ section { position: relative; }
     .cartao { grid-template-columns: 1fr; min-height: 0; }
     .cartao__icone { width: 96px; order: -1; justify-self: start; }
     .quadro { order: -1; }
-    .cartao__num { position: absolute; right: 22px; top: 16px; font-size: 3.6rem; }
+    .cartao { padding-top: 88px; }
+    .cartao__num { position: absolute; z-index: 3; right: 22px; top: 18px; font-size: 3.6rem; }
 }
 
 /* ---------- CONTATO ---------- */
